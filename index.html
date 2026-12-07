@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personalizing cardiovascular MRI: internationally-derived precision reference ranges based on age, sex, ethnicity, and body size</title>
+<meta name="description" content="95% normal ranges from healthy volunteers, for age, sex, ethnicity and body size.">
+<style>
+  :root {
+    color-scheme: light;
+    --page:#f3f6fb; --surface:#ffffff; --ink:#191919; --ink2:#5f6673; --line:#e7e9ee;
+    --field:#ffffff; --field-line:#cfd5df; --accent:#1b64be; --accent-ink:#ffffff;
+    --track:#cce3fd; --band:#257de0; --good:#0aac23; --critical:#dc3c3d; --warning:#fbb315;
+    --hero-a:#0e3d7e; --hero-b:#1b64be; --shadow:0 1px 2px rgba(16,32,64,.06),0 10px 30px rgba(16,32,64,.07);
+    --chip:#f1f4f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#303030;
+      --field:#111111; --field-line:#474747; --accent:#338ced; --accent-ink:#0b0b0b;
+      --track:#1c3a63; --band:#338ced; --hero-a:#0b1f3d; --hero-b:#12407a;
+      --shadow:0 1px 2px rgba(0,0,0,.4); --chip:#232323;
+    }
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         color:var(--ink); background:var(--page); }
+  .hero { color:#fff; background:linear-gradient(120deg,var(--hero-a) 0%,var(--hero-b) 100%); }
+  .hero-in { max-width:1180px; margin:0 auto; padding:34px 20px 72px; display:flex; flex-wrap:wrap;
+             gap:18px 28px; align-items:flex-start; }
+  .hero-main { flex:1; min-width:260px; }
+  .hero-side { margin-left:auto; align-self:center; display:flex; flex-wrap:wrap; gap:16px 26px; }
+  .cp { display:flex; align-items:center; gap:14px; }
+  .cp .av { width:68px; height:68px; font-size:24px; border:3px solid rgba(255,255,255,.92);
+            box-shadow:0 8px 22px rgba(0,0,0,.28); }
+  .cp-label { display:block; font-size:11.5px; text-transform:uppercase; letter-spacing:.08em;
+              color:rgba(255,255,255,.8); }
+  .cp-name { display:block; font-size:19px; font-weight:700; color:#fff; line-height:1.25; }
+  .cp-role { display:block; font-size:13.5px; color:rgba(255,255,255,.86); }
+  .cp-role a { color:#fff; }
+  @media (max-width:640px) { .hero-side { margin-left:0; } }
+  .hero h1 { max-width:920px; }
+  .authors { flex-basis:100%; display:flex; gap:26px 44px; margin-top:6px; }
+  .agrp { flex:1 1 0; min-width:0; }
+  .agrp-label { display:flex; align-items:center; gap:12px; font-size:11.5px; font-weight:700;
+                text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,.85);
+                margin-bottom:14px; white-space:nowrap; }
+  .agrp-label::after { content:""; flex:1; height:1px; background:rgba(255,255,255,.35); }
+  .agrp-people { display:grid; gap:20px; grid-template-columns:repeat(var(--n), minmax(0,1fr)); }
+  .au { margin:0; min-width:0; }
+  .au .av { display:grid; place-items:center; width:100%; max-width:230px; height:auto; aspect-ratio:1 / 1;
+            min-height:0; overflow:hidden; border-radius:0; object-fit:cover; border:3px solid #fff;
+            box-shadow:0 10px 24px rgba(0,0,0,.28); font-size:clamp(20px, 3.6vw, 48px); }
+  .au figcaption { margin-top:10px; }
+  .au-name { display:block; font-weight:700; font-size:15px; color:#fff; line-height:1.3; overflow-wrap:anywhere; }
+  .au-role { display:block; font-size:12.5px; color:rgba(255,255,255,.85); overflow-wrap:anywhere; }
+  .au-role a { color:#fff; }
+  @media (max-width:560px) {
+    .authors { flex-direction:column; gap:20px; }
+    .agrp { flex:none !important; width:100%; }
+    .agrp-people { gap:14px; justify-content:center;
+                   grid-template-columns:repeat(auto-fit, min(120px, calc((100% - 28px) / 3))); }
+  }
+  .about { max-width:1180px; margin:10px auto 0; padding:0 20px; }
+  .about .card { padding:24px 28px 8px; }
+  .about h2 { margin:0 0 6px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink2); }
+  .arow { display:grid; grid-template-columns:240px minmax(0,1fr); gap:6px 36px; padding:18px 0;
+          border-top:1px solid var(--line); }
+  .arow:first-of-type { border-top:0; }
+  .arow h3 { margin:0; font-size:15px; line-height:1.5; }
+  .arow p { margin:0 0 8px; line-height:1.6; }
+  .arow ul { margin:0; padding-left:18px; line-height:1.6; }
+  .arow li { margin:0 0 6px; }
+  .arow li:last-child { margin-bottom:0; }
+  .arow sup a { color:var(--accent); text-decoration:none; font-weight:700; }
+  .abbr { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:5px 28px; margin:0; font-size:14px; }
+  .abbr div { display:flex; gap:12px; }
+  .abbr dt { font-weight:700; min-width:58px; }
+  .abbr dd { margin:0; color:var(--ink2); }
+  .refs-list { margin:0; padding-left:20px; font-size:14px; line-height:1.6; color:var(--ink2); }
+  .refs-list a { color:var(--accent); }
+  @media (max-width:760px) { .arow { grid-template-columns:1fr; } }
+  .logo { flex:none; width:52px; height:52px; border-radius:14px; background:rgba(255,255,255,.14);
+          display:grid; place-items:center; }
+  .hero h1 { margin:0; font-size:30px; line-height:1.2; letter-spacing:-.01em; }
+  .hero p { margin:6px 0 0; color:rgba(255,255,255,.86); max-width:680px; }
+  .credit { display:flex; align-items:center; gap:10px; margin-top:16px; font-size:14px; color:rgba(255,255,255,.92); }
+  .stack { display:flex; }
+  .stack .av { width:32px; height:32px; font-size:12px; border:2px solid rgba(255,255,255,.9); margin-left:-8px; }
+  .stack .av:first-child { margin-left:0; }
+  main { max-width:1180px; margin:-48px auto 0; padding:0 20px 32px; display:grid;
+         grid-template-columns:320px 1fr; gap:22px; align-items:start; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; } }
+  .card { background:var(--surface); border-radius:16px; box-shadow:var(--shadow); border:1px solid var(--line); }
+  .form { padding:20px; position:sticky; top:16px; }
+  @media (max-width:900px) { .form { position:static; } }
+  .form h2, .results h2, .creators h2 { margin:0 0 14px; font-size:13px; text-transform:uppercase;
+          letter-spacing:.06em; color:var(--ink2); }
+  .field { margin-bottom:14px; }
+  .lab { display:block; font-weight:600; font-size:13px; margin-bottom:6px; }
+  input, select { width:100%; padding:9px 11px; border:1px solid var(--field-line); border-radius:9px;
+                  font:inherit; background:var(--field); color:inherit; }
+  input:focus, select:focus, button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  .seg { display:flex; padding:3px; gap:3px; background:var(--chip); border-radius:10px; }
+  .seg button { flex:1; padding:7px 8px; border:0; background:transparent; border-radius:8px; cursor:pointer;
+                font:inherit; font-size:13px; font-weight:600; color:var(--ink2); }
+  .seg button.on { background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.15); }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .mlab { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 0 6px; }
+  .mlab .lab { margin:0; }
+  select.unit { width:auto; padding:4px 8px; font-size:13px; border-radius:8px; }
+  .sfx { position:relative; }
+  .sfx input { padding-right:40px; }
+  .sfx span { position:absolute; right:11px; top:50%; transform:translateY(-50%); color:var(--ink2);
+              font-size:13px; pointer-events:none; }
+  .hint { font-size:12.5px; color:var(--ink2); margin:6px 0 0; }
+  .warnu { color:var(--ink); font-weight:600; }
+  .warnu:empty { margin:0; }
+  .results { padding:20px 22px 10px; }
+  .sec { display:flex; align-items:center; gap:10px; margin:18px 0 4px; font-weight:700; font-size:14px; }
+  .sec:first-of-type { margin-top:0; }
+  .sec::before { content:""; width:4px; height:16px; border-radius:2px; background:var(--accent); }
+  .metric { display:grid; grid-template-columns:minmax(170px,1.5fr) 118px minmax(120px,1.3fr) 104px 138px;
+            gap:6px 16px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+  .metric:last-child { border-bottom:0; }
+  .m-name { font-weight:600; }
+  .m-units { color:var(--ink2); font-weight:400; margin-left:4px; }
+  .m-badge { display:inline-block; margin-left:6px; padding:1px 8px; border-radius:999px; background:var(--chip);
+             color:var(--ink2); font-size:11.5px; font-weight:600; vertical-align:1px; }
+  .m-range { font-variant-numeric:tabular-nums; font-weight:700; font-size:16px; white-space:nowrap; }
+  .m-range.wait { font-weight:400; font-size:13px; color:var(--ink2); white-space:normal; }
+  .m-bar { position:relative; height:16px; }
+  .track { position:absolute; left:0; right:0; top:4px; height:8px; border-radius:4px; background:var(--track); }
+  .band { position:absolute; top:4px; height:8px; border-radius:4px; background:var(--band); }
+  .mark { position:absolute; top:0; width:16px; height:16px; margin-left:-8px; border-radius:50%;
+          border:2px solid var(--surface); box-shadow:0 0 0 1px rgba(0,0,0,.08); }
+  .mark.within { background:var(--good); }
+  .mark.below, .mark.above { background:var(--critical); }
+  .m-val input { padding:7px 9px; text-align:right; font-variant-numeric:tabular-nums; max-width:160px; }
+  .flag { display:inline-flex; align-items:center; gap:7px; font-weight:600; font-size:13px; white-space:nowrap; }
+  .ico { width:20px; height:20px; border-radius:50%; display:grid; place-items:center; color:#fff;
+         font-size:12px; font-weight:800; line-height:1; }
+  .ico.within { background:var(--good); }
+  .ico.below, .ico.above { background:var(--critical); }
+  .m-note { grid-column:1 / -1; display:flex; gap:8px; align-items:flex-start; font-size:12.5px; color:var(--ink2); }
+  .m-note::before { content:"i"; flex:none; width:16px; height:16px; border-radius:50%; background:var(--warning);
+                    color:#0b0b0b; font-weight:800; font-size:11px; display:grid; place-items:center; margin-top:1px; }
+  .results { container-type:inline-size; }
+  @container (max-width:720px) {
+    .metric { grid-template-columns:1fr auto; }
+    .m-name { grid-column:1; } .m-range { grid-column:2; text-align:right; }
+    .m-bar { grid-column:1 / -1; }
+    .m-val { grid-column:1; } .m-flag { grid-column:2; }
+  }
+  @media (max-width:640px) {
+    .metric { grid-template-columns:1fr auto; }
+    .m-name { grid-column:1; } .m-range { grid-column:2; text-align:right; }
+    .m-bar { grid-column:1 / -1; }
+    .m-val { grid-column:1; } .m-flag { grid-column:2; }
+  }
+  .creators { max-width:1180px; margin:10px auto 0; padding:0 20px; }
+  .creators .card { padding:22px; }
+  .groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:26px 40px; }
+  .grp h3 { margin:0 0 14px; font-size:13px; font-weight:700; color:var(--accent);
+            text-transform:uppercase; letter-spacing:.06em; }
+  .people { display:flex; flex-wrap:wrap; gap:22px 32px; }
+  .person { display:flex; align-items:center; gap:16px; margin:0; }
+  .person .av { width:84px; height:84px; font-size:28px; border:3px solid var(--surface);
+                box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(16,32,64,.12); }
+  .person figcaption strong { display:block; font-size:16px; }
+  .person figcaption span { display:block; color:var(--ink2); font-size:13.5px; }
+  .person figcaption a { color:var(--accent); font-size:13.5px; text-decoration:none; }
+  .av { border-radius:50%; object-fit:cover; display:grid; place-items:center; font-weight:700;
+        color:#fff; background:linear-gradient(135deg,#257de0,#0e3d7e); flex:none; }
+  footer { max-width:1180px; margin:0 auto; padding:22px 20px 44px; color:var(--ink2); font-size:13px; }
+  @media print {
+    .hero { background:none; color:var(--ink); } .hero p, .credit { color:var(--ink2); }
+    .cp-name, .cp-label, .cp-role, .cp-role a, .au-name, .agrp-label, .au-role { color:var(--ink) !important; }
+    main { margin-top:0; } .form { position:static; } .card { box-shadow:none; }
+  }
+  /* phone header, after the base rules so it wins */
+  @media (max-width:640px) {
+    .hero h1 { font-size:22px; }
+    .hero-in { gap:12px; padding-top:24px; }
+    .logo { width:42px; height:42px; border-radius:12px; }
+    .hero-main { flex-basis:100%; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="logo" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.2-4.4-9.4-8.6C1 8.8 2.8 5 6.6 5c2.1 0 3.5 1.2 4.4 2.6C11.9 6.2 13.3 5 15.4 5c3.8 0 5.6 3.8 4 6.9-2.2 4.2-7.4 8.6-7.4 8.6z"/><path d="M3.2 12.3h3.9l1.6-3.1 2.6 6.2 2-4.1h7.5"/></svg>
+    </div>
+    <div class="hero-main">
+      <h1>Personalizing cardiovascular MRI: internationally-derived precision reference ranges based on age, sex, ethnicity, and body size</h1>
+      <p>95% normal ranges from healthy volunteers, for age, sex, ethnicity and body size.</p>
+      
+    </div>
+    <div class="authors" aria-label="Authors"><div class="agrp" style="flex:2 1 20px"><span class="agrp-label">First authors</span><div class="agrp-people" style="--n:2"><figure class="au"><img class="av" src="img/creator_1.png" alt="Dr. Hunain Shiwani"><figcaption><span class="au-name">Dr. Hunain Shiwani</span></figcaption></figure><figure class="au"><img class="av" src="img/creator_2.jpg" alt="Dr. Cristian Topriceanu"><figcaption><span class="au-name">Dr. Cristian Topriceanu</span></figcaption></figure></div></div><div class="agrp" style="flex:3 1 40px"><span class="agrp-label">Senior authors</span><div class="agrp-people" style="--n:3"><figure class="au"><img class="av" src="img/creator_3.png" alt="Prof. Gabriella Captur"><figcaption><span class="au-name">Prof. Gabriella Captur</span></figcaption></figure><figure class="au"><img class="av" src="img/creator_4.png" alt="Prof. James Moon"><figcaption><span class="au-name">Prof. James Moon</span></figcaption></figure><figure class="au"><img class="av" src="img/creator_5.png" alt="Dr. Rhodri Davies"><figcaption><span class="au-name">Dr. Rhodri Davies</span></figcaption></figure></div></div></div>
+  </div>
+</header>
+<main>
+  <section class="card form" aria-label="Patient details">
+    <h2>Patient</h2>
+    <div class="field"><span class="lab">Sex</span><div class="seg" id="sexSeg"></div></div>
+    <div class="field"><label class="lab" for="eth">Ethnicity</label><select id="eth"></select></div>
+    <div class="field"><label class="lab" for="age">Age (years)</label>
+      <input id="age" type="text" inputmode="decimal" autocomplete="off"></div>
+    <div class="field">
+      <span class="lab">Body size</span>
+      <div class="seg" id="modeSeg">
+        <button type="button" data-v="hw" class="on">Height and weight</button>
+        <button type="button" data-v="bsa">BSA</button>
+      </div>
+      <div id="hwBox">
+        <div class="mlab"><label class="lab" for="ht">Height</label>
+          <select id="hUnit" class="unit" aria-label="Height unit">
+            <option value="cm">cm</option><option value="in">inches</option>
+          </select></div>
+        <div class="sfx"><input id="ht" type="text" inputmode="decimal" autocomplete="off"><span id="htSfx">cm</span></div>
+        <div class="mlab"><label class="lab" for="wt">Weight</label>
+          <select id="wUnit" class="unit" aria-label="Weight unit">
+            <option value="kg">kg</option><option value="lb">pounds</option>
+          </select></div>
+        <div class="sfx"><input id="wt" type="text" inputmode="decimal" autocomplete="off"><span id="wtSfx">kg</span></div>
+      </div>
+      <div id="bsaBox" class="row2" hidden>
+        <div style="grid-column:1/-1"><label class="lab" for="bsa">BSA (m²)</label>
+        <input id="bsa" type="text" inputmode="decimal" autocomplete="off"></div>
+      </div>
+      <p class="hint" id="bsaOut"></p>
+      <p class="hint warnu" id="unitWarn" role="status"></p>
+    </div>
+    <div class="field" id="contourField" hidden>
+      <span class="lab">Contour method</span>
+      <div class="seg" id="contourSeg">
+        <button type="button" data-v="smooth" class="on">Smooth</button>
+        <button type="button" data-v="trabeculated">Trabeculated</button>
+      </div>
+      <p class="hint">Smooth: trabeculations counted as blood pool. Trabeculated: trabeculations traced and counted as myocardium.</p>
+    </div>
+    <p class="hint" id="rangeHint"></p>
+  </section>
+  <section class="card results" aria-label="Reference ranges">
+    <h2>Normal ranges</h2>
+    <div id="list"></div>
+  </section>
+</main>
+
+<section class="about" aria-label="About the reference ranges"><div class="card"><h2>About the reference ranges</h2><div class="arow"><h3>Study population</h3><div><p>Data came from international biobanks and smaller prospectively recruited studies.</p><ul><li><b>North America:</b> Framingham Heart Study Offspring cohort and Dallas Heart Study</li><li><b>UK:</b> UK Biobank, MyoFit46, a pre-training marathon runner healthy volunteer study, and healthy volunteers recruited at University College London, St Bartholomew&#39;s Hospital, or Royal Free London</li><li><b>South and Southeast Asia:</b> SingHeart Study and healthy volunteers from India and Pakistan</li><li><b>Latin America:</b> healthy volunteers mostly from Peru, Colombia, and El Salvador</li></ul></div></div><div class="arow"><h3>Automated ML cine analysis</h3><div><p>All segmentations were performed automatically by AI, using previously validated CNNs.<sup><a href="#ref1">1</a></sup></p></div></div><div class="arow"><h3>Derivation of reference ranges</h3><div><ul><li><b>Model:</b> each measurement was modeled with a distributional GAM, so its typical value and its spread change smoothly with age, sex and BSA.</li><li><b>Cohort:</b> a random effect, set to zero in every range, so each range describes a healthy person imaged under conditions typical of the pooled data.</li><li><b>Ethnicity:</b> a shrunken deviation from the largest group. Smaller groups borrow the age and BSA relationships of the whole sample and keep only the differences the data support.</li><li><b>Selection and calibration:</b> the distribution and the ethnicity structure were chosen for each measurement by out-of-sample accuracy. The limits were then calibrated on held-out participants, so that about 95% of healthy volunteers fall within them.</li></ul></div></div><div class="arow"><h3>Abbreviations</h3><div><dl class="abbr"><div><dt>AI</dt><dd>artificial intelligence</dd></div><div><dt>BSA</dt><dd>body surface area</dd></div><div><dt>CNN</dt><dd>convolutional neural network</dd></div><div><dt>EDV</dt><dd>end-diastolic volume</dd></div><div><dt>EF</dt><dd>ejection fraction</dd></div><div><dt>ESV</dt><dd>end-systolic volume</dd></div><div><dt>GAM</dt><dd>generalized additive model</dd></div><div><dt>GLS</dt><dd>global longitudinal strain</dd></div><div><dt>LA</dt><dd>left atrium</dd></div><div><dt>LV</dt><dd>left ventricle</dd></div><div><dt>MAPSE</dt><dd>mitral annular plane systolic excursion</dd></div><div><dt>MFI</dt><dd>myocardial function index</dd></div><div><dt>ML</dt><dd>machine learning</dd></div><div><dt>MRI</dt><dd>magnetic resonance imaging</dd></div><div><dt>RA</dt><dd>right atrium</dd></div><div><dt>RV</dt><dd>right ventricle</dd></div><div><dt>SV</dt><dd>stroke volume</dd></div><div><dt>TAPSE</dt><dd>tricuspid annular plane systolic excursion</dd></div></dl></div></div><div class="arow"><h3>References</h3><div><ol class="refs-list"><li id="ref1">Davies RH, Augusto JB, Bhuva A, Xue H, Treibel TA, Ye Y, Hughes RK, Bai W, Lau C, Shiwani H, et al. Precision measurement of cardiac structure and function in cardiovascular magnetic resonance using machine learning. J Cardiovasc Magn Reson. 2022;24:16. <a href="https://www.ncbi.nlm.nih.gov/pubmed/35272664">PubMed</a></li></ol></div></div></div></section>
+<footer>Normal ranges are calibrated 95% reference intervals from healthy volunteers, modeled with distributional GAMs. Each range applies to the selected sex and ethnicity at the entered age and body surface area. For research and education only, not for clinical decision making.</footer>
+<script src="grids/manifest.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ROWS = window.RR_ROWS, META = window.RR_META, GRIDS = {}, REQ = {};
+  var SUP = ["direct", "pooled", "sparse", "outside"];
+  var NOTES = {
+    outside: "Far from the study data. This range is an extrapolation."
+  };
+  var state = { sex: META.sexes[0], mode: "hw", contour: META.default_contour || "smooth" };
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (el) { return parseFloat(String(el.value).replace(",", ".")); };
+  var units2 = function (u) { return String(u || "").replace(/^(c?m)2$/, "$1²"); };
+
+  function bsaFrom(h, w, f) {
+    switch (String(f || "").toLowerCase().replace(/[^a-z]/g, "")) {
+      case "mosteller": return Math.sqrt(h * w / 3600);
+      case "dubois": return 0.007184 * Math.pow(w, 0.425) * Math.pow(h, 0.725);
+      case "haycock": return 0.024265 * Math.pow(w, 0.5378) * Math.pow(h, 0.3964);
+      case "gehangeorge": case "gehan": return 0.0235 * Math.pow(h, 0.42246) * Math.pow(w, 0.51456);
+      default: return NaN;
+    }
+  }
+  var hwOk = isFinite(bsaFrom(170, 70, META.bsa_formula));
+
+  /* largest k with x[k] <= v, 0 based, x ascending and x[0] <= v */
+  function findInterval(x, v) {
+    var lo = 0, hi = x.length - 1;
+    while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (x[mid] <= v) lo = mid; else hi = mid - 1; }
+    return lo;
+  }
+
+  /* the R function rr_web_lookup(), line for line */
+  function lookup(g, sex, eth, age, bsa) {
+    var grp = null, k, c;
+    for (k = 0; k < g.groups.length; k++)
+      if (g.groups[k].sex === sex && g.groups[k].eth === eth) { grp = g.groups[k]; break; }
+    if (!grp) return { status: "nogroup" };
+    var ax = g.age, bx = g.bsa, na = ax.length, nb = bx.length;
+    if (!(age >= ax[0] && age <= ax[na - 1] && bsa >= bx[0] && bsa <= bx[nb - 1])) return { status: "outside" };
+    var i = Math.min(findInterval(ax, age), na - 2), j = Math.min(findInterval(bx, bsa), nb - 2);
+    var tx = (age - ax[i]) / (ax[i + 1] - ax[i]), ty = (bsa - bx[j]) / (bx[j + 1] - bx[j]);
+    var w = [(1 - tx) * (1 - ty), tx * (1 - ty), (1 - tx) * ty, tx * ty];
+    var ix = [i * nb + j, (i + 1) * nb + j, i * nb + j + 1, (i + 1) * nb + j + 1];
+    var lg = g.interp === "log";
+    function interp(arr) {
+      var s = 0;
+      for (c = 0; c < 4; c++) {
+        var v = arr[ix[c]];
+        if (v === null || v === undefined) return null;
+        s += w[c] * (lg ? Math.log(v) : v);
+      }
+      return lg ? Math.exp(s) : s;
+    }
+    var sup = 0;
+    for (c = 0; c < 4; c++) if (w[c] > 0) sup = Math.max(sup, +grp.sup.charAt(ix[c]));
+    var lo = interp(grp.lo), up = interp(grp.up);
+    return { status: "ok", lo: lo, up: up, sup: SUP[sup],
+             loR: lo === null ? null : +(lo + g.lo_off).toFixed(g.rd),
+             upR: up === null ? null : +(up + g.up_off).toFixed(g.rd) };
+  }
+  window.RR_LOOKUP = function (id, sex, eth, age, bsa) { return GRIDS[id] ? lookup(GRIDS[id], sex, eth, age, bsa) : null; };
+
+  function idFor(row) {
+    if (row.ids.any) return row.ids.any;
+    return row.ids[state.contour] || row.ids.smooth || row.ids.trabeculated;
+  }
+  function contourOf(row, id) {
+    if (row.ids.any) return null;
+    return row.ids.smooth === id ? "smooth" : "trabeculated";
+  }
+  function ensure(id) {
+    if (GRIDS[id] || REQ[id]) return;
+    REQ[id] = "loading";
+    var s = document.createElement("script");
+    s.src = "grids/" + META.files[id];
+    s.onerror = function () { REQ[id] = "missing"; render(); };
+    document.head.appendChild(s);
+  }
+  window.RR_REGISTER = function (g) { GRIDS[g.id] = g; render(); };
+
+  function seg(el, values, labels, current, onPick) {
+    el.innerHTML = "";
+    values.forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("data-v", v);
+      b.textContent = (labels && labels[v]) || v;
+      if (v === current) b.className = "on";
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(el.children, function (x) { x.classList.toggle("on", x === b); });
+        onPick(v);
+      });
+      el.appendChild(b);
+    });
+  }
+
+  /* ---- build the page ---- */
+  seg($("sexSeg"), META.sexes, META.sex_labels, state.sex, function (v) { state.sex = v; render(); });
+  var eth = $("eth");
+  META.ethnicities.forEach(function (v) {
+    var o = document.createElement("option"); o.value = v; o.textContent = v;
+    if (v === META.ref_ethnicity) o.selected = true;
+    eth.appendChild(o);
+  });
+  eth.addEventListener("change", render);
+  if (!hwOk) { $("modeSeg").hidden = true; state.mode = "bsa"; }
+  seg($("modeSeg"), ["hw", "bsa"], { hw: "Height and weight", bsa: "BSA" }, state.mode, function (v) {
+    state.mode = v; $("hwBox").hidden = v !== "hw"; $("bsaBox").hidden = v !== "bsa"; render();
+  });
+  $("hwBox").hidden = state.mode !== "hw"; $("bsaBox").hidden = state.mode !== "bsa";
+  if (META.has_contour) {
+    $("contourField").hidden = false;
+    seg($("contourSeg"), ["smooth", "trabeculated"], { smooth: "Smooth", trabeculated: "Trabeculated" },
+        state.contour, function (v) { state.contour = v; render(); });
+  }
+  ["age", "ht", "wt", "bsa"].forEach(function (id) { $(id).addEventListener("input", render); });
+  var U = { h: "cm", w: "kg" };
+  try {
+    var sh = localStorage.getItem("rr_hunit"), sw = localStorage.getItem("rr_wunit");
+    if (sh === "cm" || sh === "in") U.h = sh;
+    if (sw === "kg" || sw === "lb") U.w = sw;
+  } catch (e) {}
+  function r1(x) { return String(Math.round(x * 10) / 10); }
+  function showUnits() {
+    $("hUnit").value = U.h; $("wUnit").value = U.w;
+    $("htSfx").textContent = U.h;   /* cm or in */
+    $("wtSfx").textContent = U.w;   /* kg or lb */
+    $("ht").setAttribute("aria-label", U.h === "in" ? "Height in inches" : "Height in cm");
+    $("wt").setAttribute("aria-label", U.w === "lb" ? "Weight in pounds" : "Weight in kg");
+  }
+  /* a usual adult height (cm) or weight (kg) */
+  function plausible(kind, v) { return kind === "h" ? v >= 120 && v <= 230 : v >= 30 && v <= 250; }
+  /* the exact cm or kg behind a box the page converted, so switching units
+     never changes the BSA or the ranges. Typing in the box ends it. */
+  var exact = { h: null, w: null };
+  function switchUnit(kind, u) {
+    var v = kind === "h" ? heightCm() : weightKg();   /* read with the old unit */
+    U[kind] = u;
+    try { localStorage.setItem(kind === "h" ? "rr_hunit" : "rr_wunit", u); } catch (e) {}
+    var box = $(kind === "h" ? "ht" : "wt");
+    exact[kind] = null;
+    /* a sensible value is converted to the new unit. A value that only makes
+       sense in the new unit (69 typed while cm was chosen) is kept as typed. */
+    if (isFinite(v) && plausible(kind, v)) {
+      box.value = r1(u === "in" ? v / IN : (u === "lb" ? v / LB : v));
+      exact[kind] = { text: box.value, v: v, u: u };
+    }
+    showUnits();
+    render();
+  }
+  $("hUnit").addEventListener("change", function () { switchUnit("h", this.value); });
+  $("wUnit").addEventListener("change", function () { switchUnit("w", this.value); });
+  showUnits();
+  $("rangeHint").textContent = "Covers ages " + META.age_range[0] + " to " + META.age_range[1] +
+    " years and BSA " + META.bsa_range[0].toFixed(2) + " to " + META.bsa_range[1].toFixed(2) + "\u00a0m².";
+
+  var list = $("list"), els = [], lastSec = null;
+  ROWS.forEach(function (row) {
+    if (row.section && row.section !== lastSec) {
+      var h = document.createElement("div"); h.className = "sec"; h.textContent = row.section;
+      list.appendChild(h); lastSec = row.section;
+    }
+    var m = document.createElement("div");
+    m.className = "metric";
+    m.innerHTML =
+      '<div class="m-name"><span class="lbl"></span><span class="m-units"></span><span class="m-badge" hidden></span></div>' +
+      '<div class="m-range wait">loading</div>' +
+      '<div class="m-bar" role="img"><div class="track"></div><div class="band" hidden></div><div class="mark" hidden></div></div>' +
+      '<div class="m-val"><input type="text" inputmode="decimal" autocomplete="off" placeholder="value"></div>' +
+      '<div class="m-flag"></div><div class="m-note" hidden></div>';
+    m.querySelector(".lbl").textContent = row.label;
+    var inp = m.querySelector("input");
+    inp.setAttribute("aria-label", "Measured " + row.label);
+    inp.addEventListener("input", render);
+    list.appendChild(m);
+    els.push(m);
+  });
+
+  /* height in cm and weight in kg from the chosen units */
+  var IN = 2.54, LB = 0.45359237;
+  function pos(x) { return isFinite(x) && x > 0 ? x : NaN; }
+  function heightCm() {
+    var box = $("ht");
+    if (exact.h && exact.h.u === U.h && exact.h.text === box.value) return exact.h.v;
+    var a = num(box); return pos(U.h === "in" ? a * IN : a);
+  }
+  function weightKg() {
+    var box = $("wt");
+    if (exact.w && exact.w.u === U.w && exact.w.text === box.value) return exact.w.v;
+    var a = num(box); return pos(U.w === "lb" ? a * LB : a);
+  }
+  function bodySize() {
+    var warn = "";
+    if (state.mode === "hw") {
+      var h = heightCm(), w = weightKg(), b = bsaFrom(h, w, META.bsa_formula), t = "";
+      if (isFinite(b)) {
+        t = "BSA (" + META.bsa_formula + ") = " + b.toFixed(2) + "\u00a0m²";
+        if (U.h !== "cm" || U.w !== "kg") t += ", from " + h.toFixed(1) + "\u00a0cm and " + w.toFixed(1) + "\u00a0kg";
+        if (!plausible("h", h) || !plausible("w", w)) warn = "Check the height and weight units.";
+      }
+      $("bsaOut").textContent = t;
+      if ($("unitWarn").textContent !== warn) $("unitWarn").textContent = warn;
+      return b;
+    }
+    $("bsaOut").textContent = "";
+    $("unitWarn").textContent = "";
+    return num($("bsa"));
+  }
+
+  function render() {
+    var age = num($("age")), bsa = bodySize(), ethv = eth.value;
+    var ready = isFinite(age) && isFinite(bsa);
+    ROWS.forEach(function (row, k) {
+      var id = idFor(row), g = GRIDS[id], m = els[k];
+      ensure(id);
+      var rangeEl = m.querySelector(".m-range"), band = m.querySelector(".band"), mark = m.querySelector(".mark");
+      var bar = m.querySelector(".m-bar"), flagEl = m.querySelector(".m-flag"), note = m.querySelector(".m-note");
+      var badge = m.querySelector(".m-badge"), c = contourOf(row, id);
+      m.querySelector(".m-units").textContent = META.units[id] ? "(" + units2(META.units[id]) + ")" : "";
+      if (META.has_contour && c && c !== state.contour) {
+        badge.hidden = false;
+        badge.textContent = c === "smooth" ? "smooth contour only" : "trabeculated only";
+      } else { badge.hidden = true; }
+      band.hidden = true; mark.hidden = true; flagEl.innerHTML = ""; note.hidden = true;
+      bar.removeAttribute("aria-label"); bar.removeAttribute("title");
+      function wait(t) { rangeEl.className = "m-range wait"; rangeEl.textContent = t; }
+      if (!g) { wait(REQ[id] === "missing" ? "data file missing" : "loading"); return; }
+      if (!ready) { wait("enter age and body size"); return; }
+      var r = lookup(g, state.sex, ethv, age, bsa);
+      if (r.status === "nogroup") { wait("not available for this group"); return; }
+      if (r.status === "outside") { wait("outside the modelled age or BSA range"); return; }
+      if (r.loR === null || r.upR === null) { wait("not reported, far from the study data"); return; }
+      var lo = r.loR, up = r.upR, txt = lo.toFixed(g.rd) + " to " + up.toFixed(g.rd);
+      rangeEl.className = "m-range"; rangeEl.textContent = txt;
+      var raw = m.querySelector("input").value, v = parseFloat(String(raw).replace(",", "."));
+      var has = raw !== "" && isFinite(v), wid = Math.max(up - lo, 1e-9);
+      var d0 = lo - 0.35 * wid, d1 = up + 0.35 * wid;
+      if (has) { d0 = Math.min(d0, v - 0.08 * wid); d1 = Math.max(d1, v + 0.08 * wid); }
+      var pos = function (x) { return (100 * (x - d0) / (d1 - d0)).toFixed(2) + "%"; };
+      band.hidden = false;
+      band.style.left = pos(lo);
+      band.style.width = (100 * (up - lo) / (d1 - d0)).toFixed(2) + "%";
+      var u = units2(META.units[id]), lab = "Normal range " + txt + (u ? " " + u : "");
+      if (has) {
+        var f = v < lo ? "below" : (v > up ? "above" : "within");
+        mark.hidden = false; mark.style.left = pos(v); mark.className = "mark " + f;
+        var word = f === "within" ? "Within range" : (f === "below" ? "Below range" : "Above range");
+        var sym = f === "within" ? "✓" : (f === "below" ? "↓" : "↑");
+        flagEl.innerHTML = '<span class="flag"><span class="ico ' + f + '" aria-hidden="true">' + sym +
+                           "</span><span></span></span>";
+        flagEl.querySelector(".flag span:last-child").textContent = word;
+        lab += ", measured " + v + (u ? " " + u : "") + ", " + word.toLowerCase();
+      }
+      bar.setAttribute("aria-label", lab); bar.title = lab;
+      if (NOTES[r.sup]) { note.hidden = false; note.textContent = NOTES[r.sup]; }
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
+
